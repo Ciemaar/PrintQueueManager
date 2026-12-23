@@ -207,3 +207,11 @@ marimo/_lsp/
 __marimo__/
 test.db
 test_ui.db
+
+# Agent workflow runtime state
+.dispatch-state.json
+.claude/.watch-heartbeat
+.claude/.watch-status.json
+.claude/.open-pr-cache
+.claude/.watch-polls-cache
+gathered_support_files/

@@ -4,8 +4,8 @@ Welcome! If you are an AI assistant working on this repository, please read thes
 
 ## General Directives & Planning
 
-- **Deep Planning Mode**: Before making any changes, you must enter 'deep planning mode': actively use `message_user` or `request_user_input` tools to fully clarify requirements and test assumptions. Do not start work until all assumptions are confirmed. Only once you are absolutely certain, create an execution plan using `set_plan`, and then execute it autonomously without asking for further confirmation.
-- **Pre-commit Step Requirement**: When using the `request_plan_review` tool in this environment, the plan's pre-commit step description must perfectly match "Complete pre-commit steps to ensure proper testing, verification, review, and reflection are done." without any extra text, nested bullets, or variations in phrasing.
+- **Deep Planning Mode** (the tools named here are Jules tools; other agents use their own equivalents): Before making any changes, you must enter 'deep planning mode': actively use `message_user` or `request_user_input` tools to fully clarify requirements and test assumptions. Do not start work until all assumptions are confirmed. Only once you are absolutely certain, create an execution plan using `set_plan`, and then execute it autonomously without asking for further confirmation.
+- **Pre-commit Step Requirement** (Jules only: `request_plan_review` is a Jules tool): When using the `request_plan_review` tool in this environment, the plan's pre-commit step description must perfectly match "Complete pre-commit steps to ensure proper testing, verification, review, and reflection are done." without any extra text, nested bullets, or variations in phrasing.
 - **License**: The project is licensed under the GNU General Public License v3 (GPLv3).
 
 ## Architectural Philosophy
@@ -118,5 +118,11 @@ This project uses `Alembic` to manage database schema updates. If you modify any
 - **Continuing Work:** When opening a new Pull Request that continues, supersedes, or rebases previous work, explicitly list the prior PR numbers or branch names in the PR description to preserve context and traceability. When rebasing or merging an existing, previous branch, features added to the main branch in the intermediate interval must not be removed. All branches being merged in and their matching PRs must be referenced in the commit comments and any new PRs.
 - **Testing Improvements:** PR titles must be prefixed with the '🧪' emoji (e.g., '🧪 [testing improvement description]'). The description must include dedicated sections for 'What' (the testing gap addressed), 'Coverage' (scenarios covered), and 'Result' (improvement in reliability or coverage).
 - **Security Fixes:** PR titles should be prefixed with the '🔒' emoji (e.g., '🔒 [security fix description]'). The description must include dedicated sections for 'What' (vulnerability details), 'Risk' (impact assessment), and 'Solution' (remediation steps).
+
+## Reports
+
+- **Write the report before opening the pull request:** When you implement work in this repository, write your report and commit it to your branch when you are ready to open the pull request, before you open it. A pull request without a report is incomplete work.
+- **Where it goes:** Copy `reports/TEMPLATE.md` to `reports/<N>-NN-<slug>.md`, matching the name of your prompt in `prompts/`. If you were given no prompt file, use `reports/session-YYYY-MM-DD-<slug>.md`.
+- **What to fill in:** Fill in Part 1 only, and do not revise it afterwards. Part 2 belongs to the reviewer. Paste the real output of the checks you ran, and say what you guessed at, left undone or could not verify.
 
 Thank you for contributing to the PrintQueueManager!
