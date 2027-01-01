@@ -66,9 +66,9 @@ watchdog:
 
 **To use a different folder on your machine:**
 
-1.  Open `docker-compose.yml`.
-2.  Under the `watchdog` service, locate the `volumes` section.
-3.  Change `./watched_folder` to the absolute path of the directory you want to monitor on your actual machine (e.g., your Downloads or 3D Objects folder). **Leave the right side of the colon (`:/watched_folder`) as is.**
+1. Open `docker-compose.yml`.
+2. Under the `watchdog` service, locate the `volumes` section.
+3. Change `./watched_folder` to the absolute path of the directory you want to monitor on your actual machine (e.g., your Downloads or 3D Objects folder). **Leave the right side of the colon (`:/watched_folder`) as is.**
 
 **Example:**
 If your 3D models are stored in `C:\Users\Name\3D Objects` (Windows) or `/Users/Name/Downloads/3D` (Mac/Linux), update the volume line:

@@ -492,10 +492,7 @@ def test_settings(
                     "Test failed: Invalid URL scheme. Only http/https allowed.</div>"
                 )
 
-            if (
-                service_name in allowed_domains
-                and parsed_url.netloc not in allowed_domains[service_name]
-            ):
+            if parsed_url.netloc not in allowed_domains.get(service_name, []):
                 return HTMLResponse(
                     f'<div style="color: var(--pico-del-color);">'
                     f"Test failed: Invalid URL domain for {html.escape(service_name)}</div>"

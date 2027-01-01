@@ -120,22 +120,7 @@ def test_sync_local(mock_session, mock_settings, tmp_path):
     broken_symlink = tmp_path / "broken_link.stl"
     broken_symlink.symlink_to(tmp_path / "does_not_exist.stl")
 
-    # Define what the mock DB query `.first()` returns.
-    # It will be called once per valid file (.stl or .3mf) discovered.
-    # We will simulate that "existing.stl" is already in the database,
-    # but the others are not.
-    def mock_db_check():
-        # The sqlalchemy filter expression is passed down, we can inspect
-        # the call args if we wanted to be perfectly precise, but simulating
-        # based on call order is easiest here. We know rglob order isn't guaranteed,
-        # so we inspect the mock's call history.
-        pass
-
-    def side_effect(*args, **kwargs):
-        # We need to know which file path is being queried to return the right result.
-        # Since we mock the DB session, we can just intercept the filter call.
-        pass
-
+    # Simulate that "existing.stl" is already in the database, but the others are not.
     # Mocking the new behavior in `sync_local` which queries the db
     # to return an iterable of jobs to build a set.
     class FakeJob:
