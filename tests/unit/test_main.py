@@ -611,3 +611,15 @@ def test_test_settings_thingiverse_api(mock_get):
     )
     assert response.status_code == 200
     mock_get.assert_called_once()
+
+
+@patch("src.app.main.run_scraper")
+def test_test_settings_unknown_service_is_not_fetched(mock_scraper):
+    """Verify a service with no allowed domains cannot be used to fetch an arbitrary URL."""
+    response = client.post(
+        "/settings/test",
+        data={"service_name": "unknown", "target_url": "http://169.254.169.254/latest/"},
+    )
+    assert response.status_code == 200
+    assert b"Invalid URL domain" in response.content
+    mock_scraper.assert_not_called()
