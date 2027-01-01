@@ -8,22 +8,19 @@ iteration: 1
 ---
 
 <!--
-Everything from the first heading down is sent to Jules. `prompt-repos` strips
+Everything from the first heading down is sent to the dispatched agent. `prompt-repos` strips
 this frontmatter and these leading comments before dispatch, so they are for
 whoever writes the prompt, not for the agent reading it.
 
-**The first line becomes the session's name.** Jules titles a session from the
-first line of what it receives, and `prompt-repos` strips the frontmatter and
-these comments — so the heading below is what you will see in the Jules UI and
-in `jules remote list --session`. Make it identify the unit. A constant like
-`# Task` names every session identically and makes the list unreadable.
+**Make the first line identify the unit.** `prompt-repos` strips the frontmatter
+and these comments, so the heading below is the first thing the dispatched agent
+receives. A constant like `# Task` makes sessions hard to tell apart.
 
-A dispatched session always checks out the default branch's HEAD server-side.
-There is no way to start one from another branch — the `jules` CLI has no branch
-flag, and the API's `startingBranch` is unreachable from it. So a prompt
-cannot ask for a different base; if a unit needs one, it is not dispatchable yet.
+Assume a dispatched session starts from the default branch's HEAD:
+`prompt-repos` has no option to choose another branch. If a unit needs a
+different base, it is not dispatchable yet.
 
-Jules starts cold in a fresh VM with no memory of this repo, this plan, or any
+The dispatched agent starts cold, with no memory of this repo, this plan, or any
 previous iteration. Write for that reader. Density below is what buys review
 time later.
 
@@ -143,7 +140,7 @@ PR description rather than simulating it or asserting the outcome.
   CI.** If a check is failing, fix the cause in the code. Deleting or weakening
   a workflow, downgrading an action, or removing a job is never the fix, even
   when the job is advisory and cannot block the merge.
-- If the repository has a helper CLI for GitHub and Jules operations, use it
+- If the repository has a helper CLI for GitHub and dispatch operations, use it
   rather than reimplementing it. Complex operations belong there; if what you
   need is missing, say so in the PR description rather than working around it.
   Any helper script you do add must follow the language rules in `AGENTS.md`. It

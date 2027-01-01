@@ -4,7 +4,7 @@ unit: NN
 name: <slug>
 prompt: /prompts/<N>-NN-<slug>.md
 iteration: 1
-author:              # jules | claude — whoever implemented and opened the PR
+author:              # claude | operator | antigravity-remote | antigravity-sandbox | antigravity — whoever implemented and opened the PR
 reviewer:            # claude | <human> — whoever verified it
 session:
 pr:
@@ -31,7 +31,7 @@ history of what each round raised.
 
 - **Diff:** `N files changed, +N/-N`
 - **Prompt:** `/prompts/<N>-NN-<slug>.md`
-- **Implemented by:** \<jules | claude> — **Verified by:** \<claude | human>
+- **Implemented by:** \<claude | operator | antigravity-remote | antigravity-sandbox | antigravity> — **Verified by:** \<claude | human>
 
 ______________________________________________________________________
 

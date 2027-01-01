@@ -9,7 +9,7 @@ created: YYYY-MM-DD
 updated: YYYY-MM-DD
 units:
   - name: <slug>
-    assignee: jules      # jules | claude — who implements this unit
+    assignee: antigravity-remote   # claude | operator | antigravity-remote | antigravity-sandbox | antigravity
     prompt: /prompts/<N>-01-<slug>.md   # written with this plan; null if blocked
     report:              # /reports/<N>-01-<slug>.md, written at PR-open
     pr:                  # informational; `sessions list` is authoritative

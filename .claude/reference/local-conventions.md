@@ -22,6 +22,10 @@ How a unit prompt reaches an implementing agent.
 
 the plugin brings dispatch; CLI ok
 
+`agent-repo-tools prompt-repos Ciemaar/PrintQueueManager --prompt-file prompts/<N>-NN-<slug>.md`
+
+This starts an Antigravity remote agent, so the repository must be connected as an Antigravity project. Follow pull requests with `agent-repo-tools watch Ciemaar/PrintQueueManager`.
+
 Dispatch is optional. Plans, prompts and reports work without it.
 
 ## 3. The sensitive-path list
@@ -62,7 +66,7 @@ Through the `repo:` frontmatter field of each file in `prompts/`, set to `repo: 
 
 ## 5. Templates to copy
 
-Copied unchanged from the `agent-repo-workflow` plugin 1.4.1:
+Copied from the `agent-repo-workflow` plugin 1.5.1:
 
 - `templates/plans/TEMPLATE.md` -> `plans/TEMPLATE.md`
 - `templates/prompts/TEMPLATE.md` -> `prompts/TEMPLATE.md`
@@ -70,6 +74,12 @@ Copied unchanged from the `agent-repo-workflow` plugin 1.4.1:
 - `templates/plans/README.md` -> `plans/README.md`
 - `templates/prompts/README.md` -> `prompts/README.md`
 - `templates/reports/README.md` -> `reports/README.md`
+
+Deliberate differences from the plugin's 1.5.1 templates, because Jules is no longer used:
+
+- `plans/TEMPLATE.md` — `assignee` default and values
+- `reports/TEMPLATE.md` — `author` and "Implemented by" values
+- `prompts/TEMPLATE.md` — Jules wording replaced, and Jules-only session details removed
 
 ## 6. Runtime files ignore
 

@@ -4,8 +4,7 @@ Welcome! If you are an AI assistant working on this repository, please read thes
 
 ## General Directives & Planning
 
-- **Deep Planning Mode** (the tools named here are Jules tools; other agents use their own equivalents): Before making any changes, you must enter 'deep planning mode': actively use `message_user` or `request_user_input` tools to fully clarify requirements and test assumptions. Do not start work until all assumptions are confirmed. Only once you are absolutely certain, create an execution plan using `set_plan`, and then execute it autonomously without asking for further confirmation.
-- **Pre-commit Step Requirement** (Jules only: `request_plan_review` is a Jules tool): When using the `request_plan_review` tool in this environment, the plan's pre-commit step description must perfectly match "Complete pre-commit steps to ensure proper testing, verification, review, and reflection are done." without any extra text, nested bullets, or variations in phrasing.
+- **Planning**: Plan before you change anything. In an interactive session, ask until the requirements are clear, then work without asking for further confirmation. In a dispatched unit, the prompt is the approved specification: do not wait for an answer. Make the smallest reasonable choice, record it in the report and the pull request description, and continue, unless the prompt tells you to stop.
 - **License**: The project is licensed under the GNU General Public License v3 (GPLv3).
 
 ## Architectural Philosophy
@@ -53,12 +52,10 @@ Before submitting any code, you MUST run the following static analysis tools and
 
 ```bash
 # Set PYTHONPATH for tests
-export PYTHONPATH=src
+export PYTHONPATH=.
 
 # Run tests
 pytest tests/
-# If tests fail with "ModuleNotFoundError: No module named 'src'", run:
-PYTHONPATH=. uv run pytest
 
 # Run static analysis
 tox -e ruff,pyright
