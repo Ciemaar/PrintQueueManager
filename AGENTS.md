@@ -4,7 +4,7 @@ Welcome! If you are an AI assistant working on this repository, please read thes
 
 ## General Directives & Planning
 
-- **Planning**: Plan before you change anything. In an interactive session, ask until the requirements are clear, then work without asking for further confirmation. In a dispatched unit, the prompt is the approved specification: do not wait for an answer. Make the smallest reasonable choice, record it in the report and the pull request description, and continue, unless the prompt tells you to stop.
+- **Planning**: Plan before you change anything. In an interactive session, ask until the requirements are clear, then work without asking for further confirmation. In a dispatched unit, the prompt is the approved specification: post each question in the report and the draft pull request, with the answer you recommend, and continue implementing without waiting. Assume your recommended answer where you need one, and say so. Stop only where the prompt tells you to.
 - **License**: The project is licensed under the GNU General Public License v3 (GPLv3).
 
 ## Architectural Philosophy
